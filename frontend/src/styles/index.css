@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════
+   水墨童画 · Ink & Wonder Design System
+   Classical Chinese ink-wash meets
+   childlike wonder and warmth.
+   ═══════════════════════════════════════ */
+
+@theme {
+  /* ── Core Palette ── */
+  --color-ink: #2C1810;
+  --color-ink-light: #5C4A3A;
+  --color-ink-muted: #8B7355;
+  --color-ink-faint: #C4B5A5;
+
+  --color-vermillion: #C5392A;
+  --color-vermillion-deep: #991A0F;
+  --color-vermillion-light: #E8734A;
+  --color-vermillion-glow: #FFE8E0;
+
+  --color-gold: #C8953B;
+  --color-gold-light: #E8C97A;
+  --color-gold-glow: #FFF5E0;
+  --color-gold-warm: #F5A623;
+
+  --color-rice: #FBF7F0;
+  --color-rice-warm: #F5EDE0;
+  --color-rice-cool: #F0F0F5;
+  --color-paper: #FFFFFF;
+
+  --color-celadon: #7BA09E;
+  --color-celadon-light: #B8D4D0;
+  --color-celadon-glow: #E8F2F0;
+
+  --color-indigo: #4A5568;
+  --color-indigo-light: #7B8DA5;
+  --color-indigo-deep: #2D3748;
+
+  --color-jade: #5B8C5A;
+  --color-jade-light: #A8D5A2;
+  --color-jade-glow: #E8F5E8;
+
+  /* ── Typography ── */
+  --font-brush: 'Ma Shan Zheng', cursive;
+  --font-display: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+  --font-body: 'Noto Sans SC', sans-serif;
+  --font-classical: 'Noto Serif SC', serif;
+
+  /* ── Shadows ── */
+  --shadow-ink: 0 2px 12px rgba(44, 24, 16, 0.06);
+  --shadow-card: 0 4px 24px rgba(44, 24, 16, 0.05), 0 1px 4px rgba(44, 24, 16, 0.04);
+  --shadow-float: 0 12px 40px rgba(44, 24, 16, 0.08);
+  --shadow-gold: 0 2px 16px rgba(200, 149, 59, 0.25);
+  --shadow-vermillion: 0 4px 20px rgba(197, 57, 42, 0.2);
+}
+
+/* ═══════════════════════════════════════
+   Base Layer
+   ═══════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--color-rice);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-rice);
+  color: var(--color-ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+#root {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 201, 122, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 20%, rgba(197, 57, 42, 0.03) 0%, transparent 40%),
+    radial-gradient(ellipse at 15% 80%, rgba(184, 212, 208, 0.06) 0%, transparent 40%),
+    var(--color-rice);
+  overflow-x: hidden;
+}
+
+/* ── Rice Paper Texture ── */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  max-width: 430px;
+  margin: 0 auto;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════
+   Typography Utilities
+   ═══════════════════════════════════════ */
+
+.font-brush { font-family: var(--font-brush); }
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-classical { font-family: var(--font-classical); }
+
+.poem-content {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 2.3;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+.poem-content-vertical {
+  font-family: var(--font-brush);
+  font-size: 1.5rem;
+  line-height: 2;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.3em;
+}
+
+/* ── Decorative Ink Line ── */
+.ink-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-ink-faint) 20%,
+    var(--color-ink-muted) 50%,
+    var(--color-ink-faint) 80%,
+    transparent 100%
+  );
+  border: none;
+  margin: 1.5rem 0;
+}
+
+.ink-line-vermillion {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-vermillion-light) 30%,
+    var(--color-vermillion) 50%,
+    var(--color-vermillion-light) 70%,
+    transparent 100%
+  );
+  border: none;
+  border-radius: 1px;
+}
+
+/* ═══════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════ */
+
+@keyframes inkBloom {
+  0% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+}
+
+@keyframes brushReveal {
+  0% { width: 0; opacity: 0; }
+  100% { width: 100%; opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(0.5deg); }
+  75% { transform: translateY(2px) rotate(-0.5deg); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-10px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(10px); opacity: 0; }
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes vermillionStamp {
+  0% { transform: scale(1.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes inkDrop {
+  0% { transform: scale(0); opacity: 0; border-radius: 50%; }
+  50% { transform: scale(1.05); opacity: 1; border-radius: 50%; }
+  100% { transform: scale(1); opacity: 1; border-radius: var(--radius-lg); }
+}
+
+@keyframes confettiRise {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(-160px) rotate(720deg) scale(0.2); opacity: 0; }
+}
+
+@keyframes particleDrift {
+  0% { transform: translateY(100%) translateX(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-20%) translateX(30px); opacity: 0; }
+}
+
+@keyframes mountainMist {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 0.6; transform: translateY(-4px); }
+}
+
+@keyframes pageTurn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-ink-bloom { animation: inkBloom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-brush-reveal { animation: brushReveal 1s ease-out forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-cloud { animation: floatCloud 12s ease-in-out infinite; }
+.animate-gold-shimmer {
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light), var(--color-gold-warm), var(--color-gold-light), var(--color-gold));
+  background-size: 300% 100%;
+  animation: goldShimmer 3s ease infinite;
+}
+.animate-stamp { animation: vermillionStamp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-ink-drop { animation: inkDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-confetti { animation: confettiRise 1.4s ease-out forwards; }
+.animate-particle { animation: particleDrift 6s ease-in-out infinite; }
+.animate-mountain { animation: mountainMist 8s ease-in-out infinite; }
+.animate-page-turn { animation: pageTurn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Stagger children */
+.stagger > * { opacity: 0; animation: pageTurn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+/* ═══════════════════════════════════════
+   Component Styles
+   ═══════════════════════════════════════ */
+
+/* ── Vermillion Seal Button ── */
+.btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: var(--color-vermillion);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 9999px;
+  box-shadow: var(--shadow-vermillion);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-seal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255,255,255,0.3);
+  opacity: 0;
+  transform: scale(1.08);
+  transition: 0.3s ease;
+}
+.btn-seal:hover::after { opacity: 1; transform: scale(1); }
+.btn-seal:active { transform: scale(0.96); box-shadow: var(--shadow-vermillion); }
+.btn-seal:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Gold Outline Button ── */
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.75rem;
+  background: transparent;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--color-gold-light);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-gold-outline:hover {
+  background: var(--color-gold-glow);
+  border-color: var(--color-gold);
+}
+.btn-gold-outline:active { transform: scale(0.96); }
+
+/* ── Rice Paper Card ── */
+.card-rice {
+  background: var(--color-paper);
+  border: 1px solid rgba(196, 181, 165, 0.3);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+.card-rice:hover {
+  box-shadow: var(--shadow-float);
+  transform: translateY(-2px);
+}
+
+/* ── Vermillion Seal Stamp ── */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--color-vermillion);
+  color: white;
+  font-family: var(--font-brush);
+  font-size: 1.25rem;
+  border-radius: 0.5rem;
+  transform: rotate(-3deg);
+  box-shadow: var(--shadow-vermillion);
+  position: relative;
+}
+.seal-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 3px;
+}
+
+/* ── Gold Medal/Badge ── */
+.badge-gold {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold), var(--color-gold-light));
+  box-shadow: var(--shadow-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ── Scroll Divider ── */
+.scroll-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-vermillion);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+.scroll-divider::before,
+.scroll-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-vermillion-light), transparent);
+}
+
+/* ═══════════════════════════════════════
+   Layout Helpers
+   ═══════════════════════════════════════ */
+
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 80px); }
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ── Mountain silhouette decoration ── */
+.mountain-bg {
+  position: relative;
+}
+.mountain-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(196, 181, 165, 0.15) 40%,
+    rgba(196, 181, 165, 0.25) 100%
+  );
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 80 L0 40 L80 10 L160 50 L240 15 L320 45 L400 8 L400 80Z' fill='black'/%3E%3C/svg%3E");
+  mask-size: cover;
+}
+
+/* ── Ink particle ── */
+.ink-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-ink-muted);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   Scrollbar
+   ═══════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-faint);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-muted); }
+
+/* ═══════════════════════════════════════
+   Selection
+   ═══════════════════════════════════════ */
+
+::selection {
+  background: rgba(197, 57, 42, 0.12);
+  color: var(--color-ink);
+}
